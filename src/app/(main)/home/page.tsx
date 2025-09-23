@@ -31,8 +31,8 @@ export default function HomePage() {
       <section className="glass card">
         <h3 className="font-semibold mb-2">Suggestions</h3>
         <ul className="list-disc pl-5 opacity-90">
-          <li>Join "Sabrang" coordination to boost leadership</li>
-          <li>Volunteer in "Aarambh" for team-building</li>
+          <li>Join &quot;Sabrang&quot; coordination to boost leadership</li>
+          <li>Volunteer in &quot;Aarambh&quot; for team-building</li>
           <li>Try weekly design sprints</li>
         </ul>
       </section>

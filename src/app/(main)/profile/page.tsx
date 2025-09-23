@@ -57,9 +57,9 @@ export default function ProfilePage() {
       <section className="glass card">
         <h3 className="font-semibold mb-3">Overall skills</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-          <SkillPieChart data={SKILL_SCORES} />
+          <SkillPieChart data={SKILL_SCORES.map((s) => ({ name: s.name, value: s.score }))} />
           <div>
-            <SkillBarChart data={SKILL_SCORES} />
+            <SkillBarChart data={SKILL_SCORES.map((s) => ({ name: s.name, value: s.score }))} />
             <div className="grid grid-cols-2 gap-2 mt-3">
               {SKILL_SCORES.map((s) => (
                 <button key={s.name} className="px-3 py-2 rounded border border-white/10 text-left" onClick={() => setSelectedSkill(s.name)}>

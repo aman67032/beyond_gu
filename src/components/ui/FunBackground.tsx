@@ -29,8 +29,9 @@ export default function FunBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    const el = containerRef.current;
+    if (!el) return;
+    const containerEl: HTMLDivElement = el;
 
     const { innerWidth: W, innerHeight: H } = window;
 
@@ -38,11 +39,9 @@ export default function FunBackground() {
       const x = cx ?? (W * (0.2 + Math.random() * 0.6));
       const y = cy ?? (H * (0.15 + Math.random() * 0.3));
       const count = 40 + Math.floor(Math.random() * 25);
-      const pieces: HTMLSpanElement[] = [];
       for (let i = 0; i < count; i++) {
         const p = createPiece(document, x, y);
-        container.appendChild(p);
-        pieces.push(p);
+        containerEl.appendChild(p);
         // schedule cleanup after animation
         setTimeout(() => p.remove(), 3000 + Math.random() * 1000);
       }

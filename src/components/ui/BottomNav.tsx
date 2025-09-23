@@ -7,7 +7,7 @@ import React from "react";
 type Tab = {
   href: string;
   label: string;
-  icon: React.ReactNode;
+  icon: (active: boolean) => React.ReactElement;
 };
 
 function IconHome({ active }: { active: boolean }) {
@@ -43,9 +43,9 @@ function IconDashboard({ active }: { active: boolean }) {
 export function BottomNav() {
   const pathname = usePathname();
   const tabs: Tab[] = [
-    { href: "/home", label: "Home", icon: <IconHome active={pathname?.startsWith("/home") ?? false} /> },
-    { href: "/events", label: "Events", icon: <IconCalendar active={pathname?.startsWith("/events") ?? false} /> },
-    { href: "/dashboard", label: "Dashboard", icon: <IconDashboard active={pathname?.startsWith("/dashboard") ?? false} /> },
+    { href: "/home", label: "Home", icon: (a) => <IconHome active={a} /> },
+    { href: "/events", label: "Events", icon: (a) => <IconCalendar active={a} /> },
+    { href: "/dashboard", label: "Dashboard", icon: (a) => <IconDashboard active={a} /> },
   ];
 
   return (
@@ -54,7 +54,7 @@ export function BottomNav() {
         const active = pathname?.startsWith(t.href) ?? false;
         return (
           <Link key={t.href} href={t.href} className="flex flex-col items-center gap-1 text-xs">
-            {React.cloneElement(t.icon as any, { active })}
+            {t.icon(active)}
             <span style={{ color: active ? "var(--primary)" : "#cbd5e1" }}>{t.label}</span>
           </Link>
         );

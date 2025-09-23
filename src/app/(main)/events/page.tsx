@@ -5,7 +5,11 @@ import Modal from "@/components/ui/Modal";
 import Image from "next/image";
 import { mockPeopleByEvent } from "@/data/mock";
 
-const EVENTS = mockPeopleByEvent;
+type Person = { name: string; avatar: string };
+type GroupKey = "participants" | "cores" | "volunteers";
+type EventPeople = { id: string; name: string; participants: Person[]; cores: Person[]; volunteers: Person[] };
+
+const EVENTS: EventPeople[] = mockPeopleByEvent as unknown as EventPeople[];
 
 const SKILLS = ["Leadership", "Teamwork", "Communication", "Design", "Planning", "Problem Solving"];
 
@@ -32,11 +36,11 @@ export default function EventsPage() {
       {event && (
         <div className="space-y-3">
           <h3 className="font-semibold">{event.name} - People</h3>
-          {(["participants", "cores", "volunteers"] as const).map((group) => (
+          {(["participants", "cores", "volunteers"] as GroupKey[]).map((group) => (
             <div key={group} className="glass card">
               <div className="font-semibold capitalize mb-2">{group}</div>
               <div className="grid gap-2">
-                {(event as any)[group].map((p: any) => (
+                {event[group].map((p) => (
                   <div key={p.name} className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="relative w-7 h-7 rounded-full overflow-hidden">
